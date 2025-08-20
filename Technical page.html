@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Design Documentation</title>
+    <style>
+        /* General Body and Layout */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Sagoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            background-color: #f4f7f9;
+            color: #333;
+        }
+
+        /* Sidebar Navigation */
+        .Sidebar {
+            width: 250px;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+
+        .sidebar h2 {
+            font-size: 1.5em;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 10px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li a {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #555;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            transition: background-color 0.2s ease;
+        }
+
+        .sidebar li a:hover,
+        .sidebar li a.active {
+            background-color: #e0e7ff;
+            color: #1e3a8a;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            margin-left: 250px;
+            padding: 40px;
+            flex-grow: 1;
+            box-sizing: border-box;
+            max-width: 900px;
+        }
+
+        header {
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            font-size: #1e3e8a;
+            margin: 0 0 10px 0;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 20px;
+        }
+
+        /* Content Section */
+        section {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        section h2 {
+            font-size: 2em;
+            color: #1e3a8a;
+            margin-top: 0;
+            border-bottom: 1px solid #e0e7ff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        section h3 {
+            font-size: 1.5em;
+            color: #3b82f6;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        section p, section ul, section ol {
+            line-height: 1.6;
+            color: #444;
+        }
+
+        /* Code and preformatted Text */
+        pre {
+            background-color: #f0f2f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courter New', Courter, monospace;
+            font-size: 0.9em;
+            border: 1px solid #e0e7ff;
+        }
+
+        code {
+            background-color: #e0e7ff;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: 'Courter New', Courter, monospace;
+        }
+
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #e0e7ff;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f0f2f4;
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="sidebar">
+        <h2>Documentation</h2>
+        <ul>
+            <li><a href="#introduction" class="active">1. Introduction</a></li>
+            <li><a href="#goals">2. Goals & Objectives</a></li>
+            <li><a href="#architecture">3. System Architecture</a></li>
+            <li><a href="#data-models">4. Data Models</a></li>
+            <li><a href="#api-design">5. Api Design</a></li>
+            <li><a href="#technical-stack">6. Technical Stack</a></li>
+            <li><a href="#Ui-Ux">7. UI/UX & Design</a></li>
+            <li><a href="#development">8. Development</a></li>
+            <li><a href="#testing">9.Testing Strategy</a></li>
+            <li><a href="#future-work">10. Future Work</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1>My Awesome Project: Design Documentation</h1>
+            <p>A comprehensive guide to the technical design and architecture of the project. Version 1.0.0</p>
+        </header>
+
+        <section id="Introduction">
+            <h2>1. Introduction</h2>
+            <p>
+                This document serves as the primary technical design specification for the <strong>My Awesome Project</strong>. It outlines the project's goals, system architecture, data models, API  design, and other critical technical details. the purpose is provide a clear and blueprint for the development team and stakeholders.
+            </p>
+            <p>
+                The project aims to provide a robust and acalable platform for managing user-generated content, with a focus on real-collaboration and data analytics.
+            </p>
+        </section>
+
+        <section id="goals">
+            <h2>2. Goals & Objectives</h2>
+            <ul>
+                <li><strong>Scalabiity;</strong>The system must be able to handle millions concurrent users and large volumes of data. </li>
+                <li><strong>High Avaliability;</strong>The platform should have a minimum uptime of 99.9%</li>
+                <li><strong>Performance;</strong> API response times should be under 200ms for criticals operations.</li>
+                <li><strong>Security;</strong> All user data must be encrypted both at rest and in transit.</li>
+            </ul>
+        </section>
+
+        <section id="architecture">
+            <h2>3. System Architecture</h2>
+            <P>
+                The project will follow a microservices are architecture, leveraging cloud-native services for flexibility and resilience.
+            </P>
+            <h3>3.1. High-Level Diagram</h3>
+            <p>
+                A high-level oveeview of the systeem architecture is shown below. This diagram illustrates the main components and their interactions.
+            </p>
+            <pre>
++----------------+      +------------------+      +-----------------=+
+! User Interface ! ---->! API Gateway      ! ---->! User Service     !
++----------------+      ! (Ngnix)          !      ! (CRUD)           !
+        !               +------------------+      +------------------+
+        !    +------------------+
+        +--->! Content Service  !
+             ! (Real-time data) !
+             +------------------+
+        !   
+        !    +------------------+
+        +--->! Analysice Service!  
+             ! (Data processing)!
+             +------------------+
+            </pre>
+            <h3>3.2. Components</h3>
+            <ul>
+                <li><strong>API Gateway:</strong> Acts as the single entry point for all clients requests, handlling routing, authentication, and load balancing.</li>
+                <li><strong>User Service:</strong> Manages user-related operations, including registration, authentication, and profile management.</li>
+                <li><strong>Content Service:</strong> Manages the creation, retrieval, and real-times of user-generated content.</li>
+                <li><strong>Analytics Service:</strong>Process and analyzes user activity data to provide insights.</li>
+            </ul>
+        </section>
+
+        <section id="data-models">
+            <h2>4. Data Models</h2>
+            <p>
+                We will use a relational database (postgreSQL) for user content metadata and a NoSQL database(MongoDB) for real-time content storage.
+            </p>
+            <h3>4.1. User Scheme (PostgreSQL)</h3>
+            <pre>
+CREATE TABLE users (
+    id UUID PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created-at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+            </pre>
+            <h3>4.2. Content Schema (MongoDB)</h3>
+            <p>
+                Document in the <code>Content</code>collection will have the following structure:
+            </p>
+            <pre>
+{
+    "_id": objectid("..."),
+    "user_id": "UUID_from_postgreSQL",
+    "tittle": "My First Document",
+    "body": "This is the content of the document...",
+    "tags": ["design", "documentation", "project"],
+    "created_at": ISOData("..."),
+    "updated_at": ISOData("..."),
+}
+            </pre>
+        </section>
+
+        <section id="api-design">
+            <h2>5. API Design</h2>
+            <p>
+                The APIs will follow a RESTful design pattern, with JSON as the data format.
+            </p>
+            <h3>5.1. Endpoints</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Endpoint</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                       <td><code>POST</code></td>
+                       <td><code>/api/v1/users</code></td>
+                       <td>Create a new user</td>
+                    </tr>
+                    <tr>
+                        <td><code>Get</code></td>
+                        <td><code>/api/v2/content/{id}</code></td>
+                        <td>Retrieve a spacific content document</td>
+                    </tr>
+                    <tr>
+                        <td><code>Put</code></td>
+                        <td><code>/api/v3/content/{id}</code></td>
+                        <td>Update an existing content document</td>
+                    </tr>
+                    <tr>
+                        <td><code>Delete</code></td>
+                        <td><code>/api/v4/content/{id}</code></td>
+                        <td>Delete a content document</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="technical-stack">
+             <h2>6. Technical Stack</h2>
+             <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Technology</th>
+                        <th>Justification</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Backend</td>
+                        <td>Note. is (Express.js)</td>
+                        <td>HIgh performance, none-blocking I/0, large community support.</td>
+                    </tr>
+                    <tr>
+                        <td>Frontend</td>
+                        <td>React, Redux</td>
+                        <td> Component-based, efficient state management.</td>
+                    </tr>
+                    <tr>
+                        <td>Database</td>
+                        <td>PostgreSQL, MongoDB</td>
+                        <td>PostgreSQL for structuresd data, MongoDB for flexible, real-time data.</td>
+                    </tr>
+                    <tr>
+                        <td>Dev0ps</td>
+                        <td>Docker, kubernetes</td>
+                        <td>containerization and orchestration for scalability and deployment.</td>
+                    </tr>
+                    <tr>
+                        <td>Cloud Provider</td>
+                        <td>AWS</td>
+                        <td>Robust suite of services (EC2, RDS, S3).</td>
+                    </tr>
+                </tbody>
+             </table>
+        </section>
+
+        <section id="ui-ux">
+            <h2>7.UI/UX & Design</h2>
+            <p>
+                The user interface will be a modern, single-page application built with React.
+            </p>
+            <h3>7.1. Design System</h3>
+            <p>
+                We will use the ccomponent-based design system to ensure consistency and speed up development. key components include:
+            </p>
+            <ul>
+                <li>Button</li>
+                <li>Input Fields</li>
+                <li>Models</li>
+                <li>Navigation Bars</li>
+            </ul>
+        </section>
+
+        <section id="deployment">
+            <h2>8. Deployment</h2>
+            <p>
+                The application will be deployed using aCI/CD pipeline on AWS. Booker containers for each microservices will be built and push to a container registry. Kubernetes will manage the orchestration of these containers, ensuring high Avaliability and scalability.
+            </p>
+        </section>
+
+        <section id="testing-strategy">
+            <h2>9. testing strategy</h2>
+            <p>
+                A multi-layered testing strategy will be implimented to ensure quality and reliability of the application.
+            </p>
+            <h3>9.1. Types Of Testing</h3>
+            <ul>
+                <li><strong>Unit Test:</strong> Written for indivdual functions and components using just (backend) and React Testing Liberary (frontend).</li>
+                <li><strong>Intergration Tests:</strong> Verifying the interaction between different services and components.</li>
+                <li><strong>End-To-End Test:</strong> Simulating real users scenerios using cypress to ensure the entire application flow works as expected</li>
+            </ul>
+        </section>
+        <section id="future-work">
+            <h2>10. Future Work</h2>
+            <p>
+                This section outlines potential future enhancements and futures for project.
+            </p>
+            <ul>
+                <li>Impliment a full-text search future for content.</li>
+                <li>Add users specific analysics dashboards.</li>
+                <li>Develop a moble application version of the platform.</li>
+                <li>Intergrate third-party services for social media asharing.</li>
+            </ul>
+        </section>
+
+
+    </div>
+
+    
+</body>
+</html>
